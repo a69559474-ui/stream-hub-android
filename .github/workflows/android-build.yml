@@ -30,16 +30,16 @@ jobs:
         run: |
           set -o pipefail
           if [ -f "./gradlew" ]; then
-            ./gradlew assembleDebug --stacktrace | tee build.log
+            ./gradlew assembleDebug --stacktrace > build.log 2>&1
           else
-            gradle assembleDebug --stacktrace | tee build.log
+            gradle assembleDebug --stacktrace > build.log 2>&1
           fi
 
       - name: Show Failure Summary
         if: failure()
         run: |
-          echo "=== LAST 80 LINES OF BUILD.LOG ==="
-          tail -n 80 build.log
+          echo "=== ROOT CAUSE ==="
+          grep -n -C 12 -E "What went wrong:|FAILURE:|Execution failed for task|e: file:|Unresolved reference|Could not find|Cannot find|error:" build.log | head -n 90 || tail -n 60 build.log
 
       - name: Upload APK Artifact
         if: success()
@@ -47,6 +47,7 @@ jobs:
         with:
           name: stream-hub-debug-apk
           path: "**/*.apk"
+
 
 
 
