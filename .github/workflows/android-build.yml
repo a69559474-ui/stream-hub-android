@@ -38,8 +38,8 @@ jobs:
       - name: Show Failure Summary
         if: failure()
         run: |
-          echo "=== FAILURE SUMMARY ==="
-          grep -n -C 8 -E "FAILURE:|What went wrong:|e: file:|Unresolved reference|Could not find|A problem occurred" build.log || tail -n 50 build.log
+          echo "=== LAST 80 LINES OF BUILD.LOG ==="
+          tail -n 80 build.log
 
       - name: Upload APK Artifact
         if: success()
@@ -47,5 +47,6 @@ jobs:
         with:
           name: stream-hub-debug-apk
           path: "**/*.apk"
+
 
 
